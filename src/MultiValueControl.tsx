@@ -113,36 +113,36 @@ export class MultiValueControl extends React.Component<
           onChange={this._onInputChange}
           multiline={this.state.multiline}
         />
-        <FocusZone direction={FocusZoneDirection.vertical}>
-          {this.state.filter ? null : (
-            <Checkbox
-              className="text"
-              label="Select All"
-              checked={selected.join(";") === options.join(";")}
-              onChange={this._toggleSelectAll}
-              onMouseDown={this._onFocus}
-              inputProps={{
-                onBlur: this._onBlur,
-                onFocus: this._onFocus,
-              }}
-            />
-          )}
-          {filteredOpts.map((o) => (
-            <Checkbox
-              key={o}
-              className="text"
-              checked={selected.indexOf(o) >= 0}
-              inputProps={{
-                onBlur: this._onBlur,
-                onFocus: this._onFocus,
-              }}
-              onChange={() => this._toggleOption(o)}
-              onMouseDown={this._onFocus}
-              label={this._wrapText(o)}
-              title={o}
-            />
-          ))}
-        </FocusZone>
+        <div onMouseDown={this._onOptionMouseDown}>
+          <FocusZone direction={FocusZoneDirection.vertical}>
+            {this.state.filter ? null : (
+              <Checkbox
+                className="text"
+                label="Select All"
+                checked={selected.join(";") === options.join(";")}
+                onChange={this._toggleSelectAll}
+                inputProps={{
+                  onBlur: this._onBlur,
+                  onFocus: this._onFocus,
+                }}
+              />
+            )}
+            {filteredOpts.map((o) => (
+              <Checkbox
+                key={o}
+                className="text"
+                checked={selected.indexOf(o) >= 0}
+                inputProps={{
+                  onBlur: this._onBlur,
+                  onFocus: this._onFocus,
+                }}
+                onChange={() => this._toggleOption(o)}
+                label={this._wrapText(o)}
+                title={o}
+              />
+            ))}
+          </FocusZone>
+        </div>
       </div>
     );
   }
@@ -238,6 +238,12 @@ export class MultiValueControl extends React.Component<
     this.setState({ filter: newValue || "", multiline: isMultiline });
   };
 
+  private _onOptionMouseDown = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (event.button === 0) {
+      // Keep focus until the click activates the checkbox, even during a long press.
+      event.preventDefault();
+    }
+  };
   private _onBlur = () => {
     this._setUnfocused.reset();
   };
