@@ -1,8 +1,9 @@
 {
   "main": "webpack.config.js",
   "scripts": {
-    "clean": "rimraf dist *.vsix vss-extension-release.json src/*.js libs",
+    "clean": "rimraf --glob dist *.vsix vss-extension-release.json src/*.js libs",
     "dev": "npm run build:dev && webpack serve --hot --progress --color --port 8888 --static ./",
+    "dev:release-build": "npm run build:release && webpack serve --mode production --output-path ./dist --output-public-path /dist/ --no-hot --no-live-reload --no-client --progress --color --port 8888 --static ./",
     "dev:http": "npm run build:dev && webpack serve --hot --progress --color --port 8888 --static ./",
     "package:dev": "node ./scripts/packageDev",
     "package:dev:http": "node ./scripts/packageDevHttp",
@@ -14,32 +15,38 @@
     "build:release": "npm run clean && mkdir dist && npm run build:styles && webpack --progress --color --output-path ./dist --mode production && npm run test:packaged-html",
     "publish:release": "npm run build:release && node ./scripts/publishRelease",
     "test:packaged-html": "node ./scripts/verifyPackagedHtml.js",
-    "test": "karma start --single-run"
+    "test": "karma start --single-run",
+    "test:loading": "npm run build:release && node ./scripts/testLoading",
+    "test:ui": "npm run build:dev && playwright test",
+    "test:ui:only": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "^1.64.1",
     "@types/applicationinsights-js": "^1.0.9",
     "@types/jquery": "^2.0.48",
     "@types/jsonpath": "^0.2.4",
+    "@types/node": "^26.6.5",
     "@types/react": "^16.14.57",
     "@types/react-dom": "^16.9.25",
     "azure-devops-extension-sdk": "^4.0.2",
-    "azure-devops-ui": "^2.251.0",
+    "azure-devops-ui": "^2.264.0",
     "copy-webpack-plugin": "^14.0.0",
-    "css-loader": "^6.11.0",
+    "css-loader": "^7.1.2",
     "jsonpath": "^1.1.2",
-    "lodash": "^4.17.21",
-    "office-ui-fabric-react": "^6.214.0",
+    "lodash": "^4.18.1",
+    "office-ui-fabric-react": "^7.204.1",
+    "playwright": "^1.63.0",
     "react": "^16.14.0",
     "react-dom": "^16.14.0",
-    "rimraf": "^3.0.2",
+    "rimraf": "^6.0.1",
     "sass": "^1.81.0",
-    "sass-loader": "^13.3.3",
-    "style-loader": "^3.3.4",
+    "sass-loader": "^16.0.6",
+    "style-loader": "^4.0.0",
     "tfx-cli": "^0.24.2",
-    "ts-loader": "^9.5.1",
-    "typescript": "^4.9.5",
+    "ts-loader": "^9.5.4",
+    "typescript": "^5.9.3",
     "vss-web-extension-sdk": "^5.141.0",
-    "webpack": "^5.97.1",
+    "webpack": "^5.102.1",
     "webpack-bundle-analyzer": "^4.10.2",
     "webpack-cli": "^5.1.4",
     "webpack-dev-server": "^6.1.0"
@@ -47,8 +54,12 @@
   "dependencies": {
     "es6-promise": "^4.2.8"
   },
-    "overrides": {
-    "underscore": "^1.13.7"
+  "overrides": {
+    "glob": "^14.0.6",
+    "underscore": "^1.13.7",
+    "vss-web-extension-sdk": {
+      "@types/react": "^16.14.70"
+    }
   },
   "name": "multivalue-control-extension",
   "license": "MIT",

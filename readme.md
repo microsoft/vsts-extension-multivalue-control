@@ -37,6 +37,9 @@ npm run dev
 
 # Build the extension
 npm run build:release
+
+# Run the Playwright UI tests (builds first; one-time: npx playwright install chromium)
+npm run test:ui
 ```
 
 ## About Microsoft DevLabs
